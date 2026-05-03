@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan | SMKS HMPTI BANJAR AGUNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a192f;
+            --navy-light: #112240;
+            --gold: #d4af37;
+            --gold-hover: #b5952f;
+            --white: #ffffff;
+            --bg-gray: #f8f9fa;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --success: #28a745;
+            --success-bg: #d4edda;
+            --danger: #dc3545;
+            --danger-bg: #f8d7da;
+            --warning: #ffc107;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* SPA Pages - Hidden by default, animated when active */
+        .page {
+            display: none;
+            opacity: 0;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .page.active {
+            display: flex;
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Utilities */
+        h1, h2, h3 { color: var(--navy); }
+        .text-gold { color: var(--gold); }
+        .text-center { text-align: center; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; flex: 1; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--gold);
+            color: var(--navy);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover:not(:disabled) {
+            background-color: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background-color: #ccc;
+            color: #666;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--navy);
+            color: var(--navy);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        /* Header / Hero Section */
+        .hero {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin: 20px 0 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccd6f6;
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--navy);
+        }
+
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+
+        .jurusan-card {
+            background: var(--bg-gray);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+            border-bottom: 3px solid var(--gold);
+        }
+        
+        .jurusan-card:hover { transform: translateY(-5px); }
+        .jurusan-icon { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .stat-box h3 { font-size: 2.5rem; color: var(--gold); margin-bottom: 5px; }
+        .stat-box p { font-weight: 600; color: var(--navy); }
+
+        /* Timer */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .timer-box {
+            background: var(--navy-light);
+            color: var(--white);
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 90px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .timer-box span { display: block; font-size: 2rem; font-weight: 700; color: var(--gold); }
+        .timer-box label { font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* Form Input */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        .input-group input {
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(10, 25, 47, 0.1);
+        }
+
+        /* Result Area */
+        #resultArea { margin-top: 30px; }
+        
+        .result-box {
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            animation: slideUp 0.4s ease;
+        }
+
+        .lulus { background-color: var(--success-bg); border: 2px solid var(--success); }
+        .lulus h2 { color: var(--success); font-size: 2rem; margin: 15px 0; }
+
+        .tidak-lulus { background-color: var(--danger-bg); border: 2px solid var(--danger); }
+        .tidak-lulus h2 { color: var(--danger); font-size: 2rem; margin: 15px 0; }
+
+        .error-msg {
+            color: var(--danger);
+            background: var(--danger-bg);
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .student-details {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .student-details p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 10px;
+        }
+        .student-details span { font-weight: 600; color: var(--navy); }
+
+        /* Modal / Popup Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 25, 47, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 12px;
+            position: relative;
+            transform: scale(0.8) translateY(-50px);
+            transition: transform 0.3s ease;
+            max-height: 95vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .modal-overlay.show .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Sambutan & Footer */
+        .signature-box {
+            text-align: right;
+            margin-top: 40px;
+            padding-right: 20px;
+        }
+        
+        .signature-img {
+            max-width: 200px;
+            height: auto;
+            margin: 10px 0;
+        }
+
+        footer {
+            background-color: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* ================= MEDIA PRINT (Cetak SKL) ================= */
+        @media print {
+            body { background: white; color: black; font-size: 12pt; }
+            .no-print, header, footer, .btn, .input-group, #timer-section { display: none !important; }
+            
+            .page { display: none !important; }
+            .container { max-width: 100%; padding: 0; margin: 0; }
+            
+            /* Sembunyikan pesan error inline saat print, tampilkan modal */
+            #resultArea { display: none !important; }
+            .modal-overlay {
+                position: static !important;
+                background: none !important;
+                display: block !important;
+                opacity: 1 !important;
+                padding: 0 !important;
+            }
+            .modal-content {
+                width: 100% !important;
+                max-width: 100% !important;
+                transform: none !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+
+            .result-box { 
+                background: none !important; 
+                border: none !important; 
+                padding: 0; 
+                box-shadow: none;
+            }
+
+            .student-details {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+
+            /* Kop Surat (Only visible on print) */
+            .print-kop {
+                display: flex !important;
+                align-items: center;
+                border-bottom: 3px solid black;
+                padding-bottom: 10px;
+                margin-bottom: 20px;
+            }
+            .print-kop img { width: 90px; height: auto; }
+            .print-kop-text { text-align: center; flex: 1; }
+            .print-kop-text h2, .print-kop-text h3 { margin: 0; color: black; }
+            .print-kop-text p { margin: 0; font-size: 10pt; }
+            
+            /* Tanda tangan on print */
+            .print-signature {
+                display: block !important;
+                float: right;
+                text-align: center;
+                margin-top: 50px;
+                width: 250px;
+            }
+        }
+        
+        /* Hide print specific elements on screen */
+        .print-kop, .print-signature { display: none; }
+        
+        /* Responsive tweaks */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .timer-box { min-width: 70px; padding: 10px; }
+            .timer-box span { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HALAMAN 1: BERANDA ================= -->
+    <section id="home-page" class="page active">
+        <header class="hero">
+            <!-- Google Drive image using lh3.googleusercontent for direct hotlinking -->
+            <img src="https://lh3.googleusercontent.com/d/1nWocQ0H5quh0ZvDiNxYwxGzy3qcM3cvV" alt="Logo Sekolah" class="logo-img" onerror="this.src='https://via.placeholder.com/120x120?text=LOGO'">
+            <!-- SVG Ornament -->
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px;">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+            <h1>Pengumuman Kelulusan</h1>
+            <p>SMKS HMPTI BANJAR AGUNG | Tahun Ajaran 2025/2026</p>
+        </header>
+
+        <div class="container" style="margin-top: 40px;">
+            <div class="card grid-2">
+                <div>
+                    <h2 class="text-gold" style="margin-bottom: 15px;">Tentang Sekolah</h2>
+                    <p><strong>SMKS HMPTI BANJAR AGUNG</strong> merupakan lembaga pendidikan kejuruan yang berkomitmen mencetak generasi unggul, kompeten, dan siap kerja. Kami menjunjung tinggi nilai-nilai kedisiplinan dan teknologi.</p>
+                </div>
+                <div>
+                    <h2 class="text-gold" style="margin-bottom: 15px;">Informasi Penting</h2>
+                    <ul style="padding-left: 20px; color: var(--text-light);">
+                        <li>Pengumuman bersifat resmi dan final.</li>
+                        <li>Siswa yang dinyatakan LULUS dapat mencetak SKL secara mandiri.</li>
+                        <li>Dilarang melakukan konvoi, corat-coret baju, dan tindakan mengganggu ketertiban umum.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="text-center" style="margin: 40px 0 20px;">Program Keahlian</h2>
+            <div class="grid-4">
+                <div class="jurusan-card">
+                    <span class="jurusan-icon">🎨</span>
+                    <h4>Desain Komunikasi Visual</h4>
+                </div>
+                <div class="jurusan-card">
+                    <span class="jurusan-icon">💻</span>
+                    <h4>Teknik Komputer & Jaringan</h4>
+                </div>
+                <div class="jurusan-card">
+                    <span class="jurusan-icon">📊</span>
+                    <h4>Akuntansi</h4>
+                </div>
+                <div class="jurusan-card">
+                    <span class="jurusan-icon">🏍️</span>
+                    <h4>Teknik Sepeda Motor</h4>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 40px;" id="timer-section">
+                <h2 class="text-center text-gold">Hitung Mundur Pengumuman</h2>
+                <div class="timer-container">
+                    <div class="timer-box"><span id="days">00</span><label>Hari</label></div>
+                    <div class="timer-box"><span id="hours">00</span><label>Jam</label></div>
+                    <div class="timer-box"><span id="minutes">00</span><label>Menit</label></div>
+                    <div class="timer-box"><span id="seconds">00</span><label>Detik</label></div>
+                </div>
+                <div class="text-center" style="margin-top: 20px;">
+                    <button id="btn-masuk" class="btn" disabled>PENGUMUMAN BELUM DIBUKA</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HALAMAN 2: SAMBUTAN ================= -->
+    <section id="sambutan-page" class="page">
+        <header class="hero" style="padding: 30px 20px;">
+            <h2>Sambutan Kepala Sekolah</h2>
+        </header>
+        <div class="container" style="margin-top: 40px;">
+            <div class="card" style="padding: 40px;">
+                <p><em>Assalamu'alaikum Warahmatullahi Wabarakatuh,</em></p>
+                <br>
+                <p>Puji syukur ke hadirat Allah SWT, Tuhan Yang Maha Esa, atas segala rahmat dan karunia-Nya. Hari ini adalah hari yang sangat bersejarah bagi kalian, siswa-siswi kelas XII SMKS HMPTI BANJAR AGUNG Tahun Ajaran 2025/2026.</p>
+                <p>Selama kurang lebih tiga tahun kalian menimba ilmu, mengasah keterampilan, dan membentuk karakter di sekolah ini. Segala jerih payah, doa, dan dukungan dari orang tua serta bimbingan Bapak/Ibu guru kini membuahkan hasil.</p>
+                <p>Bagi yang dinyatakan LULUS, saya ucapkan selamat! Ini adalah gerbang awal menuju dunia nyata, baik itu dunia kerja, wirausaha, maupun pendidikan ke jenjang yang lebih tinggi. Bagi yang belum beruntung, jangan berkecil hati. Kegagalan hari ini adalah sukses yang tertunda.</p>
+                <p>Tetaplah jaga nama baik almamater di manapun kalian berada. Jadilah generasi yang berakhlak mulia dan kompeten.</p>
+                <br>
+                <div class="signature-box">
+                    <p>Banjar Agung, 4 Mei 2026</p>
+                    <p>Kepala Sekolah,</p>
+                    <img src="https://lh3.googleusercontent.com/d/1xd0-mxU5PXuihGLhJPlcAxtRNkLDi6u6" alt="Tanda Tangan Kepala Sekolah" class="signature-img" onerror="this.src='https://via.placeholder.com/200x80?text=Tanda+Tangan'">
+                    <p><strong>Nurul Handayani, S.Pd</strong></p>
+                </div>
+
+                <div class="text-center" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+                    <button class="btn btn-outline" onclick="navigate('home-page')" style="margin-right: 10px;">Kembali</button>
+                    <button class="btn" onclick="navigate('cek-page')">Lanjut Cek Kelulusan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HALAMAN 3: CEK KELULUSAN ================= -->
+    <section id="cek-page" class="page">
+        <header class="hero no-print" style="padding: 30px 20px;">
+            <h2>Cek Status Kelulusan</h2>
+            <p>Masukkan Nomor Induk Siswa Nasional (NISN) Anda</p>
+        </header>
+
+        <div class="container" style="margin-top: 40px;">
+            <div class="card no-print">
+                <div class="input-group">
+                    <input type="text" id="nisn-input" placeholder="Ketik NISN (contoh: 12345)" autocomplete="off">
+                    <button id="btn-cek" class="btn" onclick="cekKelulusan()">CEK KELULUSAN</button>
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-outline" onclick="navigate('sambutan-page')" style="padding: 8px 16px; font-size: 14px;">Kembali ke Sambutan</button>
+                </div>
+            </div>
+
+            <!-- Area Hasil Kelulusan & Template Print SKL -->
+            <div id="resultArea"></div>
+
+        </div>
+    </section>
+
+    <!-- ================= MODAL POPUP HASIL KELULUSAN ================= -->
+    <div id="resultModal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer class="no-print">
+        <div class="container">
+            <p>&copy; <span id="currentYear"></span> SMKS HMPTI BANJAR AGUNG. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPT JAVASCRIPT ================= -->
+    <script>
+        // 1. DATA DATABASE CSV (Silakan Copy-Paste dari Excel ke sini)
+        // Format WAJIB: NAMA;NISN;JURUSAN;STATUS;UNDUH SKL (PDF)
+        const dataCSV = `NAMA;NISN;JURUSAN;STATUS;UNDUH SKL (PDF)
+ANANTA IRAWAN;0071237244;AKUNTANSI;LULUS;https://drive.google.com/file/d/1TEYM84HVwXSlamSvvHzMnaHgqUA6-u6e/view?usp=sharing
+APRILLIA DESMA WATI;0077406700;AKUNTANSI;LULUS;https://drive.google.com/file/d/1mGNbhQ_L7XjOcoaR13tQ3tfGQX6yANWP/view?usp=sharing
+ARIEL MUHAMMAD ABARI;0082995308;AKUNTANSI;LULUS;https://drive.google.com/file/d/1fn4shi7inAxA1mlZhNWGm2WHei9pFWXS/view?usp=sharing
+DINI FATMAWATI;0076897121;AKUNTANSI;LULUS;https://drive.google.com/file/d/1vqK2sHY6g8otIFxMg6Bvwlqli4f7Wq0j/view?usp=sharing
+DWI LINDA SARI;0086881220;AKUNTANSI;LULUS;https://drive.google.com/file/d/1UkmN3JuuDFuDyyIkrY8V89D1XLTggF2b/view?usp=drive_link
+FERRINDA NURMABELA;0083707255;AKUNTANSI;LULUS;https://drive.google.com/file/d/1uZ6mb4Zo62fVxX0vp6yjBCuMjnQYIeCj/view?usp=drive_link
+IMELDA AGUSTIANI;0089169949;AKUNTANSI;LULUS;https://drive.google.com/file/d/15qnRj8xNzTFVkXEg9Vgk6vd4cXpdPCWk/view?usp=drive_link
+INDAH UMAILA PUTRI;0086527698;AKUNTANSI;LULUS;https://drive.google.com/file/d/1Wi4DzEplDYLsTTMaHgCHHJbIvqa6murL/view?usp=drive_link
+KARIN AURELLOVIA;0082101007;AKUNTANSI;LULUS;https://drive.google.com/file/d/1QIq34wtIHfHb53FOy6pBALjM9bckqZO3/view?usp=drive_link
+MILA SARI;0088215601;AKUNTANSI;LULUS;https://drive.google.com/file/d/1bA506BavUlNRnjvEKeeSgkhP1HnguxZi/view?usp=drive_link
+MUHAMAD FARID AKBAR;0072236424;AKUNTANSI;LULUS;https://drive.google.com/file/d/1rCVvMulHmv4z2SWXMDa2qTLJ8JFgWsTk/view?usp=drive_link
+NUR AINI;0078531519;AKUNTANSI;LULUS;https://drive.google.com/file/d/1yhpIj71aMDUu6B6kx-u5IDhHTP-8P7aF/view?usp=drive_link
+NURMULIANI;0085826104;AKUNTANSI;LULUS;https://drive.google.com/file/d/1MW3kaL-hiKh9Ss1YlWnRaz3QExZzcEn7/view?usp=drive_link
+NYOMAN AYU SARASWATI;0087334177;AKUNTANSI;LULUS;https://drive.google.com/file/d/1IOQPKroEzOBhxMSvEVAO7jwuDbhKxKBU/view?usp=drive_link
+PUTRI LADITA DELIFAN;0082676377;AKUNTANSI;LULUS;https://drive.google.com/file/d/1E0mNJjMmRQFow4R0rP6Swy3OERuJTlLu/view?usp=drive_link
+RAYHAN PUTRA PRATAMA;0083520962;AKUNTANSI;LULUS;https://drive.google.com/file/d/1jt-Pm1-IUWUy0aI1M3gZeSMHZqmYI8yo/view?usp=drive_link
+REYSYA ARDIANTI;0079168610;AKUNTANSI;LULUS;https://drive.google.com/file/d/1VFeOWPj_Ixwacdnf8zpj1--m83A2UxZ4/view?usp=drive_link
+RISKA SEFTIANA;0088951540;AKUNTANSI;LULUS;https://drive.google.com/file/d/1zb5TIYCLuhpFkferR2ycf0WCw4I9Sg4M/view?usp=drive_link
+RIVA SILVIANA;0085824108;AKUNTANSI;LULUS;https://drive.google.com/file/d/1C0VSFN3c78r83cq5wNkHn0xtRUHGVeEm/view?usp=drive_link
+VADILA DEWI AZIZAH;0086809284;AKUNTANSI;LULUS;https://drive.google.com/file/d/1j9uwTf33sC7LmRP3rqXXB8L-ORPe3oLr/view?usp=drive_link
+VERSIT YULIYANTI;0074148065;AKUNTANSI;LULUS;https://drive.google.com/file/d/1jnPIqKoXL085nf_klaTT0EAiFVxzya6w/view?usp=drive_link
+ADITYA DARMA SAPUTRA;0073324169;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1NZs4BNBVe-p9UFvzB6fW25hXyonk1047/view?usp=sharing
+CAHAYA DESTA NAFISYA;0072265695;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1f0Jj2tSidMFsNERvGBs6wze7jlLO-0PW/view?usp=drive_link
+CAHYA RAHMA DONA;0074548894;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1fR22BXj0wnWuWrTD1xNkNnBIPMV_Mw7J/view?usp=drive_link
+CAMELIA PUTRY;0084868484;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/13oCnx1_j1eVEUb5-iwGSvx6q92Z-cx-8/view?usp=drive_link
+CITRA MAULIDA EL AKBAR;0089096666;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1hIPaRhVvOj5yMrcx4qaXj1KTerwMu5_t/view?usp=drive_link
+DELLA NURAZIZAH;0075928147;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1BvlJDniIS41c1hNUUoevfcrWToZoagWT/view?usp=drive_link
+GITA CAHYANI;0084989819;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1cJqkP7d1eA858S_kdEz-MBO7MIOSlxWa/view?usp=drive_link
+GITA MUTIARA RAMADHANI;0076582297;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1Cn6-BmadQl14lMhd-WpPX4p_tjbGxcZj/view?usp=drive_link
+HENDRI IRAWAN;0085115216;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/19HVVzJZpLj3Wu8wIesNM3TXlAUJAiTSe/view?usp=drive_link
+KESY AMANAH;0088129978;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1olqFWh99lFjTXtqkDo7hwflOsOAEw9l6/view?usp=drive_link
+KURNIA PUTRI ASTIKA;0087514434;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1mnwddx_jCnNWbxBHxmC0YwdgCn6zJhv9/view?usp=drive_link
+MADE DEVIA FEBY LINDA;0093017390;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1tAtwHTTZ9GbszJY60psGimkO5ldU3DVy/view?usp=drive_link
+MAKHYAN AHMAD DAFA;0082276427;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1IBuLDKo-c8ahmSkxF9iiLcgPIZmC2yoM/view?usp=drive_link
+MEYKA AULIA SYAMDJI;0088367448;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/17pGg30eWvpKWGcx6vpjwwssluhnSvLKL/view?usp=drive_link
+MEYSA VEGA FADHILLAH;0084115705;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1Hnrk9EU-48Jqwu6Y75Zg_dgPwC9DvGu8/view?usp=drive_link
+MUSTIKA DEWI;0074815591;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1VQw5qc35cRx7BuYAxbiMTNg3W8qF1i5G/view?usp=drive_link
+NI LOH DEWI ANJANI;0082157814;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1MFnPpAaTccrznutvbNEkZHAvSqA-aO_K/view?usp=drive_link
+NINDI OKTAVIA;0085097716;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1OFDHzgamnhY_7-eRi-1anUJDF27ZfyKY/view?usp=drive_link
+RAHMA SITI FADILAH;0082127157;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1W4TYoCOzxPvNuI8g3PQDldSyuMO8TTLl/view?usp=drive_link
+RAMADHANI MUSTAKIM;0075677071;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/14v5YCk7sy2E4fpoRmGRvGissEZIQlC0k/view?usp=drive_link
+RAYHAN NOPRIANSYAH;0075040142;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1cO9f8bb24kdNwrqGn9pIlP6DrSudZpYj/view?usp=drive_link
+YOGA DWI PURNAMA;0072177838;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/1MFRJ7hbThMkKKWxxr7hzY-QsV5wRVNzK/view?usp=drive_link
+ZAHRO SAHBRINA;0086897670;DESAIN KOMUNIKASI VISUAL;LULUS;https://drive.google.com/file/d/18E2l3ExX4Fa2J56V4sTlkD5HCWjT95z7/view?usp=drive_link
+AHMAD ALFIYAN WARDANA;0076754178;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1VWy1liZz3PRo_U1a9BRIkxtufU_HwhnO/view?usp=drive_link
+ANDREAS ADI SETIA PUTRA;0076168489;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1bIeUhfE-XVk25RSmRx6u_Vo3T5n1reQH/view?usp=drive_link
+ARFIKA ZAHRA NAZIHA;0074035921;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1Mtw3yhvK3SF6XqrTYFiaN2JGYY2cwN3m/view?usp=drive_link
+AULIA ZAHRA;0082958305;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1-kR6nlBSjNHEP31Y_zfAQolCjLe-jcV7/view?usp=drive_link
+DAFFA FAREZA;0081825786;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1SYb-IwR-KVa_LnnqjhYkrKmvoK1PTF6R/view?usp=drive_link
+DANU ARIF SAPUTRA;0083635906;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1a_7gn3LAxLsoj5DOOfC-0IqgTxAiTY_2/view?usp=drive_link
+DAVA FALENTINO;0088192314;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1kT9OQqan9BkH5H01ltA03-bPB6_K-w6N/view?usp=drive_link
+DIKA ELLYAN PRATAMA;0086539885;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1FYx4VQrLXzdeb4TzaPD4aQRYjYvdbh8a/view?usp=drive_link
+FEBI LIONITA;0088091713;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1VZ9GNOfYBzZAJRvdirOP1ggJQveNjUcD/view?usp=drive_link
+FRISKY ANDRA OLIVIA;0073090863;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/18qqex_KcJejhXwN_n9AJveifl5wkyUFQ/view?usp=drive_link
+GEOFANNY ARYA VIRZATULLOH;0088906299;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1UAqASC6N2mEZeRQ9Onr4O4jrgreeR0k9/view?usp=drive_link
+GITA NATASIA PUTRI;0076987499;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/14xf9jgC2Y_LxF9dOUf0WV1ifUHjLJHVt/view?usp=drive_link
+HELLEN SEPTIA;0074288442;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1MkyEXlU_frJU2Qen4LVr6HsuMjOSVgo6/view?usp=drive_link
+IKA DESTIANA PUTRI;0084976118;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1UQWUWUy0polNatbnGztB6HPVBXCTsWFG/view?usp=drive_link
+IQBAL RAMADHANI;0076667892;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1DlL19NGZDet5nSg_seuTaVmt_by69rel/view?usp=drive_link
+JAINUDIN;0088022986;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1nG_f31RLxGojasNa7BvHwuO6vD7Njn-4/view?usp=drive_link
+KHIQI NAZAHRA;0089514748;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1_jBHun3chIK96fNVQo1RwZAm692gON37/view?usp=drive_link
+MARCEL FIRMANSYAH;0085078195;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1pm7G-TLJdDkYSMFyvxh7rEttYXFhe0YH/view?usp=drive_link
+MUHAMAD FIKRI;0054342805;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1SVzsheAuhSQjqT_8ADgS0OKsozvQuARa/view?usp=drive_link
+MUHAMMAD SAJILI MUSTOFA;0087408789;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1Bq-ga1ypwcYDFDWgDzcyheGN8QwaH2nA/view?usp=drive_link
+NAOMI FRIDAY NILAM SARI;0089823054;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1hYFMDZwYkpv_1zMIBTzENnfwfLTREzvh/view?usp=drive_link
+NAUFAL DICKA MAULANA;0083166242;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1KEBHagfxUsGwX9de8jaSo8klirOnY8LC/view?usp=drive_link
+PANJI AL KAHFI;0077000967;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1CxlXvB705H4_WGvsn3qf8FoDYZDjF1Kd/view?usp=drive_link
+PRISKA NOVIANTI;0067010388;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1_lhYSncS0FbaWpK8dIU7B2LxCTs-rljZ/view?usp=drive_link
+RAFFI RAMDANI SAPUTRA;0075723541;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1OiUVmG_1130esvGscIyVtasbt2fSW-Vi/view?usp=drive_link
+REFINA DWI LESTARI;0089715649;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1uqGWAf7PVwdzEzxPULdpU7MIKEsWibdQ/view?usp=drive_link
+REIHAN PRATAMA;0088597528;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1bz66F4HAmVLl-mum1aqWq8DSFVR38kln/view?usp=drive_link
+RENO SETIAWAN;0082124029;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1x696m2NlKru98NJCeypxEBgpUiFdDCbH/view?usp=drive_link
+RIO JULIANSYAH;0082338952;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1Ugp4zIMWDE1lW5OsVRZYz4ghF6kEFnoG/view?usp=drive_link
+ROHMAN ANDIKA;0051957681;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1ncusGqUhIvArkHhi8pzO5Q82tGq5m0sa/view?usp=drive_link
+WAYAN NIKO CANDRA WINATA;0089350904;TEKNIK KOMPUTER DAN JARINGAN;LULUS;https://drive.google.com/file/d/1kz_1DMcntAnWSjJdqHmfJ7imC6Fjhml9/view?usp=drive_link
+ADIT GAPAI NANDAMAI;0099019403;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1LeWzrx9SD9iVzU2OD7Mzk6AtmnGQnlTK/view?usp=drive_link
+AHMAD DWI ANDIKA;0087457845;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1G1G2z95pegJYyLVN7UA-ZSE9FmJizsa6/view?usp=drive_link
+AHMAD SAKBAN;0076364138;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1IUCTYUxrWwXxYV3x8xRzxMHjfpFVtrtM/view?usp=drive_link
+ALBERTUS RUDI ASMARA;0069695349;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1Jr3MEHaNqWrQFHr9BULXbtWf8a0rHl5k/view?usp=drive_link
+ALGA DINNATA SAPUTRA;0074368272;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1O8mcmMjpndelguKPJdGq5cCLt8t_jl45/view?usp=drive_link
+ANDRE ADI SURYA;0081531507;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1Hwg8w5PzFhXzph2cqOKGnoJ6wQMhN-T0/view?usp=drive_link
+ANGGA SAPUTRA;0088243020;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1nSTtgw01po0aKhRLO_gqjKSDA0UMrbgV/view?usp=drive_link
+ANWAR FAUZI;0085810527;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/19GPRfts2GK756uflE3S0hOcg5Q2SSCaA/view?usp=drive_link
+ARFA YANSILUL AZIZ;0088122246;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1ykWy4WMaefUPZ5DZI3Pug5gONrE_uGaJ/view?usp=drive_link
+ARIF NUR ROKHIM;0068766686;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1uYZeWRk2l1WYrqOwWdSI9yMifrBjpW07/view?usp=drive_link
+DENI KURNIAWAN;0072684732;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1peii3TNC02DEs5lANTJ1Mo_MkFoNe4CK/view?usp=drive_link
+DHEFAN MUHAMAD ALFATIKH;0071380256;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1gi4sbZeliAPj8N6zPJmi5QwIRSA07asz/view?usp=drive_link
+DHERI ADI PRATAMA;0087671962;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1M9m_Knvw4xJ2B98ppSKIq0KX2ZxPPX59/view?usp=drive_link
+DINO WILIANTO;0081706166;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1f-hkQUGPV-2_IgicMLhR0aWyfRvF51Ur/view?usp=drive_link
+FAREL FEBRIANO;0089629490;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1TPD_wNnRrwQijdvTse0xaKdeAUz0CTdi/view?usp=drive_link
+M. SYAHID LUTHFIHABIBULLAH;0082252779;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1nIZr4usAjUADpq8ImNrouau3C27dprvn/view?usp=drive_link
+MADE BUDIANA;0079928599;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1RCIm_9du-xeEuiyZuPIqbTuVqSsxmzqB/view?usp=drive_link
+MUHAMMAD AJI SUJOKO;0073360770;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1D_wK8gLUwL-zKPDDaN2yCd3Ly0CsglTT/view?usp=drive_link
+MUHAMMAD AL FATIH;0081435244;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1a0TC9gcNKW_g1kxcYji4-02U9t6G-Rtw/view?usp=drive_link
+MUHAMMAD DIKA AFRENDI;0085010212;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1N85aZdFd8pbMwJ2nkJJE84kSDiYXPbKS/view?usp=drive_link
+MUHAMMAD FAREL AZKA;0087817562;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1VQsHd1qCgv3WekOjJEZhDK9MqI5C_eog/view?usp=drive_link
+MUHAMMAD FARUL AZKA;0087613922;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1KWdt3-8GGnTIHnWUKYIe6xJW-bcrNGlM/view?usp=drive_link
+PHILIP FAJAR MUZAKI;0083779695;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/12GneN2QNLxBWPUR96QmUR9oyOLLVM5xi/view?usp=drive_link
+RADITYA RIZKI RAMDHANI;0084807423;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1gm9LDizGRbgnc-o3GUDHnmrXrHwpSbox/view?usp=drive_link
+RAFLI ISNAINNUROHIM;3085917786;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1HNGQgvWlvS6cv18f7gqP0FSztG6yMaH-/view?usp=drive_link
+RAHMAT ABDUL AZIS;0071428197;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1X2krpAYWYSUsNS0RJsCcgcFuwCoFfshE/view?usp=drive_link
+RIO CHANIAGO;0085771470;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1nsaSYY5KHiWLRfVqnJt-1WLwfZ9hs0EA/view?usp=drive_link
+SHOLIKHUL HADI;0071176292;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1I36TV8sKAkTNbpKbaJgjpTrIwEze92gi/view?usp=drive_link
+STIEFFAN ATHA AL DAFFA;0082893814;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1mlAcg86lBv2YPACEIH-5EOt4BWHTKam8/view?usp=drive_link
+SULTHANURIDHO ALKHAIRY;0087304294;TEKNIK SEPEDA MOTOR;LULUS;https://drive.google.com/file/d/1IjnLbQxfIyd4jnST5gaCMy19b5ByYUOr/view?usp=drive_link`;
+
+        // 2. PARSER CSV KE ARRAY OBJECT
+        let studentsData = [];
+        function parseCSV() {
+            const lines = dataCSV.trim().split('\n');
+            // Gunakan Regex /[,;]/ untuk mendukung pemisah koma maupun titik koma dari Excel
+            const headers = lines[0].split(/[,;]/).map(h => h.trim().toLowerCase());
+            
+            for(let i = 1; i < lines.length; i++) {
+                const currentLine = lines[i].split(/[,;]/);
+                if(currentLine.length === headers.length) {
+                    let obj = {};
+                    for(let j = 0; j < headers.length; j++){
+                        obj[headers[j]] = currentLine[j].trim();
+                    }
+                    studentsData.push(obj);
+                }
+            }
+        }
+        parseCSV(); // Eksekusi parsing saat halaman dimuat
+
+        // 3. FITUR COUNTDOWN TIMER
+        // SET TANGGAL PENGUMUMAN DI SINI (Format: Bulan Tanggal, Tahun Jam:Menit:Detik)
+        const countDownDate = new Date("May 4, 2026 10:00:00").getTime();
+        
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const btnMasuk = document.getElementById("btn-masuk");
+            const daysEl = document.getElementById("days");
+            const hoursEl = document.getElementById("hours");
+            const minutesEl = document.getElementById("minutes");
+            const secondsEl = document.getElementById("seconds");
+
+            if (distance < 0) {
+                // WAKTU HABIS - BUKA PENGUMUMAN
+                clearInterval(timerInterval);
+                daysEl.innerHTML = "00";
+                hoursEl.innerHTML = "00";
+                minutesEl.innerHTML = "00";
+                secondsEl.innerHTML = "00";
+                
+                btnMasuk.disabled = false;
+                btnMasuk.innerHTML = "MASUK KE HALAMAN PENGUMUMAN";
+                btnMasuk.onclick = () => navigate('sambutan-page');
+                
+                // Opsional: Sembunyikan timer saat sudah buka
+                // document.querySelector('.timer-container').style.display = 'none';
+            } else {
+                // WAKTU BELUM HABIS - HITUNG MUNDUR
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.innerHTML = days < 10 ? "0" + days : days;
+                hoursEl.innerHTML = hours < 10 ? "0" + hours : hours;
+                minutesEl.innerHTML = minutes < 10 ? "0" + minutes : minutes;
+                secondsEl.innerHTML = seconds < 10 ? "0" + seconds : seconds;
+            }
+        }, 1000);
+
+        // 4. FITUR SPA NAVIGATION (Single Page Application)
+        function navigate(pageId) {
+            // Sembunyikan semua halaman
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Tampilkan halaman yang dituju
+            const target = document.getElementById(pageId);
+            if(target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Reset form jika kembali ke cek page
+                if(pageId === 'cek-page') {
+                    document.getElementById('nisn-input').value = "";
+                    document.getElementById('resultArea').innerHTML = "";
+                }
+            }
+        }
+
+        // 5. LOGIKA CEK KELULUSAN
+        function cekKelulusan() {
+            const inputNISN = document.getElementById('nisn-input').value.trim();
+            const resultArea = document.getElementById('resultArea');
+            const modalBody = document.getElementById('modalBody');
+            
+            // Bersihkan error area
+            resultArea.innerHTML = "";
+            
+            if(inputNISN === "") {
+                resultArea.innerHTML = `<div class="error-msg">Silakan masukkan NISN Anda terlebih dahulu!</div>`;
+                return;
+            }
+
+            // Cari data di array
+            const student = studentsData.find(s => s.nisn === inputNISN);
+
+            if(student) {
+                const isLulus = student.status.toUpperCase() === "LULUS";
+                
+                // Template HTML untuk Kop Surat (Hanya muncul saat Print)
+                const kopSuratHTML = `
+                    <div class="print-kop">
+                        <img src="https://lh3.googleusercontent.com/d/1nWocQ0H5quh0ZvDiNxYwxGzy3qcM3cvV" alt="Logo">
+                        <div class="print-kop-text">
+                            <h3>PEMERINTAH PROVINSI</h3>
+                            <h2>SMKS HMPTI BANJAR AGUNG</h2>
+                            <p>SURAT KETERANGAN LULUS TAHUN AJARAN 2025/2026</p>
+                        </div>
+                    </div>
+                `;
+
+                // Template Tanda Tangan (Hanya muncul saat Print)
+                const ttdHTML = `
+                    <div class="print-signature">
+                        <p>Banjar Agung, 4 Mei 2026</p>
+                        <p>Kepala Sekolah,</p>
+                        <br><br><br>
+                        <p><strong><u>Nurul Handayani, S.Pd</u></strong></p>
+                    </div>
+                `;
+
+                if(isLulus) {
+                    // Cek apakah ada link SKL dari Google Drive
+                    let btnUnduhSKL = '';
+                    let linkSkl = student['unduh skl (pdf)']; // Mengambil dari header "UNDUH SKL (PDF)"
+                    
+                    if (linkSkl && linkSkl.trim() !== '' && linkSkl.trim() !== '-') {
+                        btnUnduhSKL = `
+                            <a href="${linkSkl.trim()}" target="_blank" class="btn" style="background-color: var(--navy); color: white; margin-right: 10px; margin-bottom: 10px; text-decoration: none; display: inline-block;">
+                                📥 Unduh SKL (PDF)
+                            </a>
+                        `;
+                    } else {
+                        // Jika tidak ada link, gunakan fitur cetak otomatis (fallback)
+                        btnUnduhSKL = `
+                            <button class="btn" onclick="window.print()" style="background-color: var(--navy); color: white; margin-right: 10px; margin-bottom: 10px;">
+                                🖨️ Cetak SKL (PDF)
+                            </button>
+                        `;
+                    }
+
+                    modalBody.innerHTML = `
+                        <div class="result-box lulus">
+                            ${kopSuratHTML}
+                            <h2 class="no-print">SELAMAT!</h2>
+                            <p class="no-print">Berdasarkan hasil keputusan rapat pleno dewan guru dengan data berikut dinyatakan:</p>
+                            <h2 style="margin: 20px 0; font-size: 2.5rem; letter-spacing: 2px;">LULUS</h2>
+                            
+                            <div class="student-details">
+                                <p>Nama Lengkap : <span>${student.nama}</span></p>
+                                <p>NISN : <span>${student.nisn}</span></p>
+                                <p>Program Keahlian : <span>${student.jurusan}</span></p>
+                            </div>
+                            
+                            ${ttdHTML}
+
+                            <div class="no-print" style="margin-top: 30px;">
+                                <p style="margin-bottom: 20px; color: var(--navy);">Silakan unduh Surat Keterangan Lulus (SKL) Anda dengan mengklik tombol di bawah ini.</p>
+                                ${btnUnduhSKL}
+                                <button class="btn btn-outline" onclick="closeModal()">Tutup & Cek Siswa Lain</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    modalBody.innerHTML = `
+                        <div class="result-box tidak-lulus">
+                            <h2 class="no-print">MOHON MAAF</h2>
+                            <p class="no-print">Berdasarkan hasil keputusan rapat pleno dewan guru, siswa dengan data berikut dinyatakan:</p>
+                            <h2 style="margin: 20px 0; font-size: 2.5rem; letter-spacing: 2px;">TIDAK LULUS</h2>
+                            
+                            <div class="student-details">
+                                <p>Nama Lengkap : <span>${student.nama}</span></p>
+                                <p>NISN : <span>${student.nisn}</span></p>
+                                <p>Program Keahlian : <span>${student.jurusan}</span></p>
+                            </div>
+
+                            <div class="no-print" style="margin-top: 30px;">
+                                <p style="margin-bottom: 20px;">Tetap semangat dan jangan putus asa. Kegagalan adalah keberhasilan yang tertunda.</p>
+                                <button class="btn btn-outline" onclick="closeModal()">Tutup & Cek Siswa Lain</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Tampilkan Popup Modal
+                document.getElementById('resultModal').classList.add('show');
+
+            } else {
+                resultArea.innerHTML = `
+                    <div class="error-msg">
+                        Data dengan NISN <strong>${inputNISN}</strong> tidak ditemukan. Pastikan NISN yang Anda masukkan benar.
+                    </div>
+                `;
+            }
+        }
+
+        // Dukungan tekan ENTER pada keyboard di kolom input
+        document.getElementById("nisn-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                cekKelulusan();
+            }
+        });
+
+        function resetForm() {
+            document.getElementById('nisn-input').value = "";
+            document.getElementById('resultArea').innerHTML = "";
+            document.getElementById('nisn-input').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.remove('show');
+            resetForm();
+        }
+
+        // 6. DINAMIS COPYRIGHT YEAR
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    </script>
+</body>
+</html>

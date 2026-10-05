@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Resmi Desa Warga Makmur Jaya</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        ocean: {
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-600 to-ocean-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
+                        <i class="fa-solid fa-tree text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider font-semibold text-brand-600 dark:text-brand-500 block">Website Resmi</span>
+                        <h1 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Warga Makmur Jaya</h1>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#profil" class="px-3 py-2 rounded-lg text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Profil</a>
+                    <a href="#layanan" class="px-3 py-2 rounded-lg text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Layanan Publik</a>
+                    <a href="#berita" class="px-3 py-2 rounded-lg text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Berita</a>
+                    <a href="#potensi" class="px-3 py-2 rounded-lg text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Potensi Desa</a>
+                    <a href="#kontak" class="px-3 py-2 rounded-lg text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Kontak</a>
+                </nav>
+
+                <!-- Dark Mode Toggle & Mobile Menu Button -->
+                <div class="flex items-center space-x-3">
+                    <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 focus:outline-none transition" aria-label="Toggle Theme">
+                        <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                    
+                    <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-600 focus:outline-none" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1">
+            <a href="#profil" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800 hover:text-brand-600">Profil Desa</a>
+            <a href="#layanan" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800 hover:text-brand-600">Layanan Publik</a>
+            <a href="#berita" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800 hover:text-brand-600">Berita & Pengumuman</a>
+            <a href="#potensi" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800 hover:text-brand-600">Potensi Desa</a>
+            <a href="#kontak" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800 hover:text-brand-600">Kontak & Lokasi</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative hero-gradient min-h-[580px] flex items-center justify-center text-white px-4 sm:px-6 lg:px-8 py-20">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/20 backdrop-blur-md border border-brand-500/40 text-brand-300 text-xs sm:text-sm font-semibold tracking-wide">
+                <i class="fa-solid fa-bullhorn text-brand-400"></i> Selamat Datang di Portal Resmi
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                Mewujudkan Desa <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-ocean-400">Warga Makmur Jaya</span> yang Sejahtera & Digital
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
+                Pusat informasi resmi, pelayanan publik mandiri, dan transparansi tata kelola pemerintahan desa berbasis teknologi modern.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="#layanan" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-600/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-lines"></i> Lihat Layanan Publik
+                </a>
+                <a href="#profil" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold border border-white/20 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-compass"></i> Jelajahi Desa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil & Statistik Desa -->
+    <section id="profil" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-xs uppercase font-extrabold tracking-widest text-brand-600 dark:text-brand-500 mb-2">Profil Desa</h2>
+            <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Mengenal Desa Warga Makmur Jaya</h3>
+            <p class="mt-4 text-slate-600 dark:text-slate-400">Komitmen kami untuk membangun tata kelola pemerintahan yang transparan, akuntabel, serta berorientasi pada kemajuan warga.</p>
+        </div>
+
+        <!-- Visi Misi Grid -->
+        <div class="grid md:grid-cols-2 gap-8 mb-16">
+            <div class="p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl font-bold mb-6">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <h4 class="text-2xl font-bold mb-4 text-slate-900 dark:text-white">Visi Desa</h4>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    "Tewujudnya Desa Warga Makmur Jaya yang Mandiri, Sejahtera, Berdaya Saing, Berbudaya, dan Berbasis Teknologi Informasi pada Tahun 2029."
+                </p>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-ocean-500/10 text-ocean-600 dark:text-ocean-400 flex items-center justify-center text-xl font-bold mb-6">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h4 class="text-2xl font-bold mb-4 text-slate-900 dark:text-white">Misi Desa</h4>
+                <ul class="space-y-3 text-slate-600 dark:text-slate-300">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
+                        <span>Meningkatkan kualitas pelayanan administrasi publik yang cepat, mudah, dan transparan.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
+                        <span>Mendorong perekonomian warga melalui pemberdayaan UMKM dan potensi pertanian lokal.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-500 mt-1"></i>
+                        <span>Membangun infrastruktur desa yang merata, ramah lingkungan, dan berkelanjutan.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Cards Statistik -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-500/10">
+                <i class="fa-solid fa-users text-3xl opacity-80 mb-2"></i>
+                <div class="text-3xl sm:text-4xl font-extrabold my-1">4.850</div>
+                <div class="text-xs sm:text-sm font-medium text-brand-100">Jumlah Penduduk</div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <i class="fa-solid fa-vector-square text-3xl text-ocean-500 mb-2"></i>
+                <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white my-1">12,5 <span class="text-lg font-normal">km²</span></div>
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Luas Wilayah</div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <i class="fa-solid fa-sitemap text-3xl text-brand-600 mb-2"></i>
+                <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white my-1">08 / 24</div>
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Dusun RW / RT</div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <i class="fa-solid fa-store text-3xl text-amber-500 mb-2"></i>
+                <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white my-1">45+</div>
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">UMKM Binaan</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Publik / Administrasi -->
+    <section id="layanan" class="py-20 bg-slate-100/60 dark:bg-slate-800/40 border-y border-slate-200/60 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs uppercase font-extrabold tracking-widest text-brand-600 dark:text-brand-500 mb-2">Layanan Mandiri</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Pelayanan Surat & Administrasi</h3>
+                <p class="mt-4 text-slate-600 dark:text-slate-400">Kemudahan pengurusan dokumen administrasi warga. Klik kartu layanan untuk melihat persyaratan dokumen.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 shadow-sm hover:shadow-xl transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl mb-4 group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Pengantar KTP-el</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Layanan pengantar untuk pembuatan KTP baru atau penggantian KTP rusak/hilang.</p>
+                    <button onclick="openModal('ktp')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-brand-600 hover:text-white text-slate-700 dark:text-slate-200 font-medium text-sm transition">
+                        Cek Persyaratan
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 shadow-sm hover:shadow-xl transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl mb-4 group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Kartu Keluarga (KK)</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Permohonan pengurusan KK baru, penambahan anggota keluarga, atau pemisahan KK.</p>
+                    <button onclick="openModal('kk')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-brand-600 hover:text-white text-slate-700 dark:text-slate-200 font-medium text-sm transition">
+                        Cek Persyaratan
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 shadow-sm hover:shadow-xl transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl mb-4 group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Surat Domisili</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Surat keterangan tempat tinggal resmi untuk warga baru maupun usaha tempat beroperasi.</p>
+                    <button onclick="openModal('domisili')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-brand-600 hover:text-white text-slate-700 dark:text-slate-200 font-medium text-sm transition">
+                        Cek Persyaratan
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 shadow-sm hover:shadow-xl transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl mb-4 group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Surat SKTM</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Surat Keterangan Tidak Mampu untuk keperluan beasiswa, kesehatan, atau bantuan sosial.</p>
+                    <button onclick="openModal('sktm')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-brand-600 hover:text-white text-slate-700 dark:text-slate-200 font-medium text-sm transition">
+                        Cek Persyaratan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita & Pengumuman -->
+    <section id="berita" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <h2 class="text-xs uppercase font-extrabold tracking-widest text-brand-600 dark:text-brand-500 mb-2">Kabar Desa</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Berita & Pengumuman Terbaru</h3>
+            </div>
+
+            <!-- News Filter Tabs -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterNews('all')" class="news-filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-brand-600 text-white shadow-sm transition">Semua</button>
+                <button onclick="filterNews('kegiatan')" class="news-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Kegiatan</button>
+                <button onclick="filterNews('pengumuman')" class="news-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Pengumuman</button>
+            </div>
+        </div>
+
+        <div id="newsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- News Item 1 -->
+            <article class="news-card kegiatan bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-md transition">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=600&auto=format&fit=crop" alt="Gotong Royong" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 font-semibold">Kegiatan</span>
+                        <span><i class="fa-regular fa-calendar"></i> 20 Sept 2026</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 line-clamp-2">Gotong Royong Bersama Membersihkan Saluran Irigasi Desa</h4>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-3">Masyarakat Dusun II bersinergi dalam pembersihan saluran irigasi guna menyambut musim tanam padi tahun ini.</p>
+                    <a href="javascript:void(0)" class="text-brand-600 dark:text-brand-400 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">Baca Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+            </article>
+
+            <!-- News Item 2 -->
+            <article class="news-card pengumuman bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-md transition">
+                <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?q=80&w=600&auto=format&fit=crop" alt="Jadwal Posyandu" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-ocean-50 dark:bg-ocean-900/40 text-ocean-600 dark:text-ocean-400 font-semibold">Pengumuman</span>
+                        <span><i class="fa-regular fa-calendar"></i> 18 Sept 2026</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 line-clamp-2">Jadwal Imunisasi & Posyandu Balita Bulan Oktober 2026</h4>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-3">Pemerintah Desa mengimbau seluruh ibu yang memiliki balita untuk menghadiri Posyandu rutin di Balai Desa.</p>
+                    <a href="javascript:void(0)" class="text-brand-600 dark:text-brand-400 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">Baca Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+            </article>
+
+            <!-- News Item 3 -->
+            <article class="news-card kegiatan bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-md transition">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=600&auto=format&fit=crop" alt="Pelatihan UMKM" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 font-semibold">Kegiatan</span>
+                        <span><i class="fa-regular fa-calendar"></i> 15 Sept 2026</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 line-clamp-2">Pelatihan Pemasaran Digital bagi Pelaku UMKM Lokal</h4>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-3">Program peningkatan daya saing produk lokal desa melalui platform e-commerce dan media sosial.</p>
+                    <a href="javascript:void(0)" class="text-brand-600 dark:text-brand-400 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">Baca Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Potensi Desa & Produk Unggulan -->
+    <section id="potensi" class="py-20 bg-slate-100/60 dark:bg-slate-800/40 border-y border-slate-200/60 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs uppercase font-extrabold tracking-widest text-brand-600 dark:text-brand-500 mb-2">Potensi Lokal</h2>
+                <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Produk Unggulan & Ekonomi Desa</h3>
+                <p class="mt-4 text-slate-600 dark:text-slate-400">Kekayaan alam dan hasil karya UMKM warga Desa Warga Makmur Jaya yang siap bersaing secara luas.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Potential Item 1 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-lg transition">
+                    <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?q=80&w=600&auto=format&fit=crop" alt="Beras Organik" class="w-full h-52 object-cover rounded-xl mb-4">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Pertanian</span>
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-2 mb-1">Beras Organik Makmur Jaya</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Padi hasil panen organik tanpa pestisida kimia, dikembangkan oleh Kelompok Tani Mandiri.</p>
+                </div>
+
+                <!-- Potential Item 2 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-lg transition">
+                    <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=600&auto=format&fit=crop" alt="Kerajinan Bambu" class="w-full h-52 object-cover rounded-xl mb-4">
+                    <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-semibold">Kerajinan</span>
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-2 mb-1">Anyaman Bambu Tradisional</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Aneka perlengkapan rumah tangga dan dekorasi estetis bernilai seni tinggi kerajinan tangan warga.</p>
+                </div>
+
+                <!-- Potential Item 3 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-lg transition">
+                    <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=600&auto=format&fit=crop" alt="Kopi Lokal" class="w-full h-52 object-cover rounded-xl mb-4">
+                    <span class="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 text-xs font-semibold">Kuliner & Olahan</span>
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-2 mb-1">Kopi Robusta Pegunungan</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Bijih kopi pilihan khas lereng desa dengan aroma khas yang diproses secara tradisional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & Lokasi Kantor Desa -->
+    <section id="kontak" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <!-- Contact Info & Map Mockup -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="text-xs uppercase font-extrabold tracking-widest text-brand-600 dark:text-brand-500 mb-2">Hubungi Kami</h2>
+                    <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Pelayanan Balai Desa</h3>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400">Kami siap melayani kebutuhan informasi dan administrasi masyarakat setiap hari kerja.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 dark:text-white">Alamat Kantor Desa</h5>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Jl. ethanol Unit 2 No. 01, Desa Warga Makmur Jaya, Kec. Banjar Agung, Kabupaten Tulang Bawang</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 dark:text-white">Email Resmi</h5>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">kontak@wargamakmurjaya.desa.id</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 dark:text-white">Layanan Telepon / WhatsApp</h5>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">+62 857-5845-3292 (Jam Kerja 08:00 - 15:00 WIB)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Map Placeholder / Embed -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm relative h-64 bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
+                    <div class="text-center p-6">
+                        <i class="fa-solid fa-map-location-dot text-4xl text-brand-600 dark:text-brand-500 mb-2"></i>
+                        <h5 class="font-bold text-slate-900 dark:text-white">Peta Lokasi Desa</h5>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto mb-3">Peta Interaktif Wilayah Desa Warga Makmur Jaya</p>
+                        <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact / Feedback Form -->
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-lg">
+                <h4 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Kirim Pesan atau Aspirasi</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Sampaikan saran, pertanyaan, atau laporan Anda secara langsung kepada aparat desa.</p>
+
+                <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-2">Nama Lengkap</label>
+                        <input type="text" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-2">Nomor WhatsApp / HP</label>
+                        <input type="tel" required placeholder="08xxxxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-2">Kategori Pesan</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                            <option>Pertanyaan Layanan</option>
+                            <option>Saran & Aspirasi</option>
+                            <option>Laporan Kendala / Fasilitas</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-2">Isi Pesan</label>
+                        <textarea rows="4" required placeholder="Tuliskan pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-md shadow-brand-600/20 transition">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesan
+                    </button>
+                </form>
+
+                <!-- Toast Confirmation Box -->
+                <div id="formSuccessToast" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 text-sm border border-emerald-200 dark:border-emerald-800 flex items-center gap-3">
+                    <i class="fa-solid fa-circle-check text-xl text-emerald-600 dark:text-emerald-400"></i>
+                    <div>
+                        <span class="font-bold block">Pesan Terkirim!</span>
+                        <span>Terima kasih. Pesan Anda telah diterima dan akan ditindaklanjuti oleh tim desa.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-tree text-xl"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">Desa Warga Makmur Jaya</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Portal informasi dan layanan digital terpadu untuk masyarakat Desa Warga Makmur Jaya.
+                    </p>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-semibold mb-4">Tautan Cepat</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#profil" class="hover:text-brand-400 transition">Profil Desa</a></li>
+                        <li><a href="#layanan" class="hover:text-brand-400 transition">Layanan Administrasi</a></li>
+                        <li><a href="#berita" class="hover:text-brand-400 transition">Berita & Kegiatan</a></li>
+                        <li><a href="#potensi" class="hover:text-brand-400 transition">Produk UMKM Lokal</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-semibold mb-4">Media Sosial</h5>
+                    <div class="flex space-x-3">
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+                &copy; 2026 Pemerintah Desa Warga Makmur Jaya. Hak Cipta Dilindungi Undang-Undang.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Modal Pop-up -->
+    <div id="serviceModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 max-w-lg w-full rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-2xl relative transform transition-all">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div id="modalContent">
+                <!-- Content dynamically populated via JS -->
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700 flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-medium text-sm transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Persyaratan Layanan
+        const serviceRequirements = {
+            ktp: {
+                title: "Persyaratan Pengantar KTP-el",
+                items: [
+                    "Fotokopi Kartu Keluarga (KK) terbaru.",
+                    "Surat Pengantar dari Ketua RT dan RW setempat.",
+                    "KTP lama (asli & fotokopi) jika melakukan perpanjangan / penggantian rusak.",
+                    "Surat Keterangan Kehilangan dari Kepolisian (jika KTP hilang)."
+                ]
+            },
+            kk: {
+                title: "Persyaratan Pengurusan Kartu Keluarga (KK)",
+                items: [
+                    "Surat Pengantar RT/RW setempat.",
+                    "Fotokopi Buku Nikah / Akta Perkawinan (untuk pasangan baru).",
+                    "Surat Keterangan Pindah (jika pendatang baru).",
+                    "KK Lama asli."
+                ]
+            },
+            domisili: {
+                title: "Persyaratan Surat Keterangan Domisili",
+                items: [
+                    "Fotokopi KTP-el dan Kartu Keluarga penerima.",
+                    "Surat Pengantar dari RT/RW setempat.",
+                    "Surat Keterangan sewa / bukti kepemilikan tempat tinggal."
+                ]
+            },
+            sktm: {
+                title: "Persyaratan Surat Keterangan Tidak Mampu (SKTM)",
+                items: [
+                    "Fotokopi KTP-el Pemohon.",
+                    "Fotokopi Kartu Keluarga (KK).",
+                    "Surat Pengantar RT/RW yang menyatakan pemohon tergolong tidak mampu.",
+                    "Foto kondisi rumah tampak depan/keseluruhan."
+                ]
+            }
+        };
+
+        // Dark Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                themeIcon.className = 'fa-solid fa-moon text-lg';
+            } else {
+                document.documentElement.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-sun text-lg text-amber-400';
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filter Berita
+        function filterNews(category) {
+            const newsCards = document.querySelectorAll('.news-card');
+            const buttons = document.querySelectorAll('.news-filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white', 'active');
+                btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            });
+
+            event.target.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            event.target.classList.add('bg-brand-600', 'text-white', 'active');
+
+            newsCards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Handlers
+        function openModal(key) {
+            const modal = document.getElementById('serviceModal');
+            const modalContent = document.getElementById('modalContent');
+            const data = serviceRequirements[key];
+
+            if (data) {
+                let listHtml = data.items.map(item => `
+                    <li class="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i>
+                        <span>${item}</span>
+                    </li>
+                `).join('');
+
+                modalContent.innerHTML = `
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-list text-brand-600"></i> ${data.title}
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Pastikan dokumen kelengkapan di bawah ini sudah disiapkan sebelum berkunjung ke Kantor Balai Desa:</p>
+                    <ul class="space-y-3">${listHtml}</ul>
+                `;
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('serviceModal').classList.add('hidden');
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const toast = document.getElementById('formSuccessToast');
+            toast.classList.remove('hidden');
+            document.getElementById('contactForm').reset();
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
